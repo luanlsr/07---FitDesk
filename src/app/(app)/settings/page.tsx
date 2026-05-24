@@ -15,12 +15,12 @@ import {
   Camera
 } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { exportUserData, deleteUserAccount } from "@/app/actions/privacy";
 import { maskPhone } from "@/lib/utils";
 
-export default function SettingsPage() {
+function SettingsContent() {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("perfil");
@@ -315,5 +315,64 @@ export default function SettingsPage() {
         </main>
       </div>
     </div>
+  );
+}
+
+function SettingsSkeleton() {
+  return (
+    <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-8 animate-pulse">
+      <header className="space-y-2">
+        <div className="h-8 w-48 bg-[#222228] rounded-lg" />
+        <div className="h-4 w-80 bg-[#16161A] rounded-lg" />
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8">
+        {/* Sidebar Tabs Skeleton */}
+        <aside className="space-y-2">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-11 w-full bg-[#16161A] rounded-xl" />
+          ))}
+          <div className="pt-4 mt-4 border-t border-[#222228]">
+            <div className="h-11 w-full bg-[#16161A]/50 rounded-xl" />
+          </div>
+        </aside>
+
+        {/* Content Area Skeleton */}
+        <main className="bg-[#16161A] border border-[#222228] rounded-2xl p-6 md:p-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-center gap-6">
+            <div className="w-24 h-24 rounded-2xl bg-[#0A0A0B] border-2 border-[#222228]" />
+            <div className="space-y-2 flex-1">
+              <div className="h-5 w-32 bg-[#222228] rounded" />
+              <div className="h-4 w-48 bg-[#0A0A0B] rounded" />
+              <div className="flex gap-2 pt-2">
+                <div className="h-8 w-20 bg-[#222228] rounded-lg" />
+                <div className="h-8 w-20 bg-[#222228]/50 rounded-lg" />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#222228]">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="space-y-2">
+                <div className="h-4 w-28 bg-[#222228] rounded" />
+                <div className="h-11 w-full bg-[#0A0A0B] rounded-xl border border-[#222228]/50" />
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-6 border-t border-[#222228] flex justify-end">
+            <div className="h-11 w-44 bg-[#FF5C00]/20 rounded-xl" />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<SettingsSkeleton />}>
+      <SettingsContent />
+    </Suspense>
   );
 }
