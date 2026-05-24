@@ -139,8 +139,17 @@ export default function AlunosPage() {
             placeholder="Buscar por nome ou e-mail..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#0A0A0B] border border-[#222228] rounded-2xl pl-12 pr-4 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] transition-all outline-none"
+            className="w-full bg-[#0A0A0B] border border-[#222228] rounded-2xl pl-12 pr-12 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] transition-all outline-none"
           />
+          {searchTerm && (
+            <button
+              onClick={() => setSearchTerm("")}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A7A85] hover:text-[#F5F5F0] transition-colors cursor-pointer"
+              title="Limpar busca"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <button className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-3 bg-[#0A0A0B] border border-[#222228] rounded-2xl text-[0.8rem] text-[#7A7A85] hover:text-[#F5F5F0] hover:border-[#7A7A85] transition-all cursor-pointer">

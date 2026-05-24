@@ -54,7 +54,15 @@ async function seedLibrary() {
 
     for (const ptbrEx of ptbrData) {
       const normalizedId = ptbrEx.id.toLowerCase().replace(/[-_ ]/g, '');
-      const gifMatch = gifMap.get(normalizedId);
+      let gifMatch = gifMap.get(normalizedId);
+
+      // Se não houver correspondência exata, tenta a parcial (fallback)
+      if (!gifMatch) {
+        gifMatch = gifData.find(ex => {
+          const gifNorm = ex.name.toLowerCase().replace(/[-_ ]/g, '');
+          return gifNorm.includes(normalizedId) || normalizedId.includes(gifNorm);
+        });
+      }
 
       if (gifMatch) {
         matchCount++;
@@ -68,8 +76,8 @@ async function seedLibrary() {
         });
       }
 
-      // Limita a 200+ para não sobrecarregar o banco na primeira carga
-      if (exercisesToInsert.length >= 250) break;
+      // Limita a 350 para não sobrecarregar o banco na primeira carga
+      if (exercisesToInsert.length >= 350) break;
     }
 
     console.log(`🔄 Encontrados ${matchCount} exercícios perfeitos (PT-BR + GIF). Preparando para inserir no Supabase...`);

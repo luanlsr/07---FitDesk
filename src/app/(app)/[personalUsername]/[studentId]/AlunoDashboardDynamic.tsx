@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Calendar, 
-  Dumbbell, 
-  TrendingUp, 
-  Clock, 
-  ChevronRight, 
+import {
+  Calendar,
+  Dumbbell,
+  TrendingUp,
+  Clock,
+  ChevronRight,
   Video,
   CheckCircle2,
   CalendarDays,
@@ -160,8 +160,8 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
         </section>
       ) : (
         <section className="bg-[#16161A] border border-[#222228] p-6 rounded-3xl text-center">
-            <span className="text-[0.65rem] font-bold uppercase tracking-widest text-[#7A7A85] block font-mono">Próxima Aula</span>
-            <p className="text-[#333338] text-sm mt-2 italic font-medium">Nenhuma marcada.</p>
+          <span className="text-[0.65rem] font-bold uppercase tracking-widest text-[#7A7A85] block font-mono">Próxima Aula</span>
+          <p className="text-[#333338] text-sm mt-2 italic font-medium">Nenhuma marcada.</p>
         </section>
       )}
 
@@ -198,26 +198,26 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
       </div>
 
       {/* Botões de Ação Rápida no Mobile */}
-      <div className="fixed bottom-6 left-6 right-6 flex gap-3 z-40 md:hidden">
+      {/* <div className="fixed bottom-6 left-6 right-6 flex gap-3 z-40 md:hidden">
         <button className="flex-1 bg-[#16161A] border border-[#222228] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-2xl">
           <Video className="w-4 h-4" /> Vídeo-Aula
         </button>
         <button className="flex-1 bg-[#FF5C00] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(255,92,0,0.3)]">
           <Calendar className="w-4 h-4" /> Agenda
         </button>
-      </div>
+      </div> */}
 
       {/* Footer / Evolução */}
-      <section 
+      <section
         onClick={() => setIsEvolutionOpen(true)}
         className="bg-[#16161A] border border-[#222228] p-6 rounded-3xl flex items-center justify-between hover:border-[#FF5C00]/40 transition-all cursor-pointer group"
       >
         <div className="flex items-center gap-3">
-            <TrendingUp className="w-5 h-5 text-[#00E676] group-hover:scale-110 transition-transform" />
-            <div>
-                <p className="text-xs font-bold text-[#F5F5F0] group-hover:text-[#FF5C00] transition-colors">Minha Evolução</p>
-                <p className="text-[0.65rem] text-[#7A7A85]">Ver histórico de medidas e peso corporal.</p>
-            </div>
+          <TrendingUp className="w-5 h-5 text-[#00E676] group-hover:scale-110 transition-transform" />
+          <div>
+            <p className="text-xs font-bold text-[#F5F5F0] group-hover:text-[#FF5C00] transition-colors">Minha Evolução</p>
+            <p className="text-[0.65rem] text-[#7A7A85]">Ver histórico de medidas e peso corporal.</p>
+          </div>
         </div>
         <ChevronRight className="w-5 h-5 text-[#333338] group-hover:text-[#FF5C00] transition-colors" />
       </section>
@@ -227,16 +227,16 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
         {isEvolutionOpen && (
           <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4">
             {/* Backdrop */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/85 backdrop-blur-sm" 
+              className="absolute inset-0 bg-black/85 backdrop-blur-sm"
               onClick={() => setIsEvolutionOpen(false)}
             ></motion.div>
 
             {/* Modal Box */}
-            <motion.div 
+            <motion.div
               initial={{ y: "100%", opacity: 0.8 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: "100%", opacity: 0.8 }}
@@ -249,7 +249,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
                   <TrendingUp className="w-5 h-5 text-[#00E676]" />
                   <h3 className="text-sm font-bold text-[#F5F5F0] uppercase tracking-wider">Histórico de Evolução</h3>
                 </div>
-                <button 
+                <button
                   onClick={() => setIsEvolutionOpen(false)}
                   className="p-2 text-[#7A7A85] hover:text-[#F5F5F0] bg-[#111114] border border-[#222228] rounded-xl transition-all cursor-pointer"
                 >
@@ -259,7 +259,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
 
               {/* Scrollable Content */}
               <div className="flex-1 overflow-y-auto space-y-8 pr-1 no-scrollbar pb-6">
-                
+
                 {evaluations.length > 0 ? (
                   <>
                     {/* Gráfico 1: Peso */}
@@ -268,7 +268,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
                         <Scale className="w-4 h-4 text-[#FF5C00]" />
                         Peso Corporal (kg)
                       </h4>
-                      
+
                       <div className="h-[180px] flex items-end justify-between gap-2 pt-6 border-b border-[#222228] pb-1 font-mono">
                         {evaluations.slice().reverse().map((ev, idx) => {
                           const data = ev.encryptedData || ev;
@@ -281,7 +281,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
                               <div className="text-[0.6rem] text-[#F5F5F0] font-bold opacity-0 group-hover:opacity-100 transition-opacity mb-1 bg-[#111114] px-1 py-0.5 rounded border border-[#222228] select-none font-mono">
                                 {data.weight}kg
                               </div>
-                              <div 
+                              <div
                                 className="w-full bg-gradient-to-t from-[#FF5C00]/40 to-[#FF5C00] rounded-t-md group-hover:brightness-125 transition-all relative"
                                 style={{ height: `${heightPercent}%` }}
                               ></div>
@@ -298,7 +298,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
                         <Activity className="w-4 h-4 text-[#00E676]" />
                         Percentual de Gordura (BF%)
                       </h4>
-                      
+
                       <div className="h-[180px] flex items-end justify-between gap-2 pt-6 border-b border-[#222228] pb-1 font-mono">
                         {evaluations.slice().reverse().map((ev, idx) => {
                           const data = ev.encryptedData || ev;
@@ -312,7 +312,7 @@ export default function AlunoDashboardDynamic({ personalUsername, studentId }: P
                               <div className="text-[0.6rem] text-[#00E676] font-bold opacity-0 group-hover:opacity-100 transition-opacity mb-1 bg-[#111114] px-1 py-0.5 rounded border border-[#222228] select-none font-mono">
                                 {bf}%
                               </div>
-                              <div 
+                              <div
                                 className="w-full bg-gradient-to-t from-[#00E676]/40 to-[#00E676] rounded-t-md group-hover:brightness-125 transition-all"
                                 style={{ height: `${heightPercent}%` }}
                               ></div>

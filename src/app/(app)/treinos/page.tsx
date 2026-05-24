@@ -30,6 +30,7 @@ export default function TreinosPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAddExerciseOpen, setIsAddExerciseOpen] = useState(false);
   const [selectedWorkout, setSelectedWorkout] = useState<any>(null);
+  const [exerciseSearch, setExerciseSearch] = useState("");
 
   const fetchData = async () => {
     setIsLoading(true);
@@ -76,6 +77,7 @@ export default function TreinosPage() {
     const res = await addExerciseToWorkout(selectedWorkout.id, data);
     if (res.success) {
       setIsAddExerciseOpen(false);
+      setExerciseSearch("");
       fetchData();
     }
   };
@@ -138,6 +140,7 @@ export default function TreinosPage() {
                   <button 
                     onClick={() => {
                       setSelectedWorkout(workout);
+                      setExerciseSearch("");
                       setIsAddExerciseOpen(true);
                     }}
                     className="p-3 bg-[#0A0A0B] border border-[#222228] rounded-xl text-[#7A7A85] hover:text-[#FF5C00] transition-all cursor-pointer shadow-sm active:scale-90"
@@ -247,7 +250,10 @@ export default function TreinosPage() {
                   <h2 className="text-xl font-bold text-[#F5F5F0]">Adicionar Exercício</h2>
                   <p className="text-xs text-[#7A7A85] uppercase tracking-wider font-bold mt-1">Ficha: {selectedWorkout?.name}</p>
                 </div>
-                <button onClick={() => setIsAddExerciseOpen(false)} className="p-2 text-[#7A7A85] hover:text-[#F5F5F0] hover:bg-[#222228] rounded-xl transition-all cursor-pointer"><X className="w-6 h-6" /></button>
+                <button onClick={() => {
+                  setIsAddExerciseOpen(false);
+                  setExerciseSearch("");
+                }} className="p-2 text-[#7A7A85] hover:text-[#F5F5F0] hover:bg-[#222228] rounded-xl transition-all cursor-pointer"><X className="w-6 h-6" /></button>
               </div>
 
               <form onSubmit={handleAddExercise} id="add-exercise-form" className="flex flex-col flex-1 overflow-hidden">
@@ -264,9 +270,12 @@ export default function TreinosPage() {
                                   <input 
                                     type="text"
                                     placeholder="Pesquisar exercício..."
-                                    className="w-full bg-[#0A0A0B] border border-[#222228] pl-10 pr-4 py-3.5 rounded-t-xl text-sm text-[#F5F5F0] outline-none focus:border-[#FF5C00] transition-colors"
+                                    value={exerciseSearch}
+                                    className="w-full bg-[#0A0A0B] border border-[#222228] pl-10 pr-12 py-3.5 rounded-t-xl text-sm text-[#F5F5F0] outline-none focus:border-[#FF5C00] transition-colors"
                                     onChange={(e) => {
-                                        const term = e.target.value.toLowerCase();
+                                        const val = e.target.value;
+                                        setExerciseSearch(val);
+                                        const term = val.toLowerCase();
                                         const filtered = libraryExercises.filter(ex => 
                                             ex.name.toLowerCase().includes(term) || 
                                             ex.category.toLowerCase().includes(term)
@@ -285,6 +294,27 @@ export default function TreinosPage() {
                                     }}
                                     onFocus={() => document.getElementById('exercise-list')?.classList.remove('hidden')}
                                   />
+                                  {exerciseSearch && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setExerciseSearch("");
+                                        const list = document.getElementById('exercise-list');
+                                        if (list) {
+                                            list.innerHTML = libraryExercises.map(ex => `
+                                                <div onclick="document.getElementById('exerciseId').value='${ex.id}'; document.getElementById('exercise-display').innerText='${ex.name}'; document.getElementById('exercise-list').classList.add('hidden')" class="p-3 hover:bg-[#FF5C00]/10 cursor-pointer text-sm text-[#CFCFC8] border-b border-[#222228]/50 last:border-0 flex justify-between items-center">
+                                                    <span>${ex.name}</span>
+                                                    <span class="text-[0.6rem] uppercase font-bold text-[#7A7A85]">${ex.category}</span>
+                                                </div>
+                                            `).join('');
+                                        }
+                                      }}
+                                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A7A85] hover:text-[#F5F5F0] transition-colors cursor-pointer z-20"
+                                      title="Limpar busca"
+                                    >
+                                      <X className="w-4 h-4" />
+                                    </button>
+                                  )}
                                   <input type="hidden" name="exerciseId" id="exerciseId" required />
                                   
                                   <div id="exercise-list" className="absolute left-0 right-0 top-full bg-[#0D0D0F] border-x border-b border-[#222228] rounded-b-xl max-h-[200px] overflow-y-auto z-50 hidden custom-scrollbar shadow-2xl">

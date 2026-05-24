@@ -17,7 +17,8 @@ import {
   X,
   Building2,
   FileText,
-  TrendingUp
+  TrendingUp,
+  User
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
@@ -65,7 +66,10 @@ export default function MobileBottomNav() {
     { label: "Treinos", href: "/treinos", icon: <Dumbbell className="w-5 h-5" /> },
   ];
 
-  const moreItems = isMaster ? [] : isStudent ? [] : [
+  const moreItems = isMaster ? [] : isStudent ? [
+    { label: "Perfil", href: "/settings", icon: <User className="w-5 h-5" /> },
+    { label: "Cobrança", href: "/settings?tab=plano", icon: <CircleDollarSign className="w-5 h-5" /> },
+  ] : [
     { label: "Biblioteca", href: "/biblioteca", icon: <Library className="w-5 h-5" /> },
     { label: "Leads", href: "/leads", icon: <UserPlus2 className="w-5 h-5" /> },
     { label: "Financeiro", href: "/financeiro", icon: <CircleDollarSign className="w-5 h-5" /> },
@@ -94,7 +98,7 @@ export default function MobileBottomNav() {
           );
         })}
 
-        {!isStudent && (
+        {moreItems.length > 0 && (
           <button
             onClick={() => setIsMenuOpen(true)}
             className={`flex flex-col items-center justify-center gap-1 min-w-[64px] transition-all ${isMenuOpen ? "text-[#FF5C00]" : "text-[#7A7A85]"
@@ -144,8 +148,8 @@ export default function MobileBottomNav() {
                     key={`${item.label}-${item.href}`}
                     href={item.href}
                     className={`flex items-center gap-3 p-4 rounded-2xl border transition-all ${pathname === item.href
-                        ? "bg-[#FF5C00]/10 border-[#FF5C00]/30 text-[#FF5C00]"
-                        : "bg-[#0A0A0B] border-[#222228] text-[#7A7A85]"
+                      ? "bg-[#FF5C00]/10 border-[#FF5C00]/30 text-[#FF5C00]"
+                      : "bg-[#0A0A0B] border-[#222228] text-[#7A7A85]"
                       }`}
                   >
                     {item.icon}
@@ -153,22 +157,25 @@ export default function MobileBottomNav() {
                   </Link>
                 ))}
 
-                {/* Opções de Conta */}
-                <Link
-                  href="/settings"
-                  className="col-span-2 flex items-center gap-3 p-4 bg-[#0A0A0B] border border-[#222228] rounded-2xl text-[#7A7A85]"
-                >
-                  <Settings className="w-5 h-5" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Configurações da Conta</span>
-                </Link>
+                {!isStudent && (
+                  <>
+                    <Link
+                      href="/settings"
+                      className="col-span-2 flex items-center gap-3 p-4 bg-[#0A0A0B] border border-[#222228] rounded-2xl text-[#7A7A85]"
+                    >
+                      <Settings className="w-5 h-5" />
+                      <span className="text-xs font-bold uppercase tracking-wider">Configurações da Conta</span>
+                    </Link>
 
-                <button
-                  onClick={() => signOut({ callbackUrl: "/" })}
-                  className="col-span-2 flex items-center gap-3 p-4 bg-red-500/5 border border-red-500/20 rounded-2xl text-red-500"
-                >
-                  <LogOut className="w-5 h-5" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Sair do FitDesk</span>
-                </button>
+                    <button
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                      className="col-span-2 flex items-center gap-3 p-4 bg-red-500/5 border border-red-500/20 rounded-2xl text-red-500"
+                    >
+                      <LogOut className="w-5 h-5" />
+                      <span className="text-xs font-bold uppercase tracking-wider">Sair do FitDesk</span>
+                    </button>
+                  </>
+                )}
               </div>
             </motion.div>
           </>

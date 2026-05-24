@@ -23,9 +23,29 @@ function getNormalizedCategory(category: string): string {
   const cat = category.toLowerCase().trim();
   
   if (cat === "peito" || cat === "chest") return "Peito";
-  if (cat === "costas" || cat === "back" || cat === "dorsais" || cat === "meio-das-costas") return "Costas";
+  if (
+    cat === "costas" || 
+    cat === "back" || 
+    cat === "dorsais" || 
+    cat === "meio-das-costas" ||
+    cat === "lats" ||
+    cat === "trapezius" ||
+    cat === "traps" ||
+    cat === "lower back" ||
+    cat === "middle back" ||
+    cat === "neck"
+  ) return "Costas";
   if (cat === "ombros" || cat === "shoulders") return "Ombros";
-  if (cat === "braços" || cat === "triceps" || cat === "biceps" || cat === "antebracos" || cat === "arms" || cat === "braço" || cat === "braco") return "Braços";
+  if (
+    cat === "braços" || 
+    cat === "triceps" || 
+    cat === "biceps" || 
+    cat === "antebracos" || 
+    cat === "arms" || 
+    cat === "braço" || 
+    cat === "braco" ||
+    cat === "forearms"
+  ) return "Braços";
   if (
     cat === "pernas" || 
     cat === "quadriceps" || 
@@ -37,9 +57,21 @@ function getNormalizedCategory(category: string): string {
     cat === "legs" || 
     cat === "perna" || 
     cat === "glúteos" || 
-    cat === "quadríceps"
+    cat === "quadríceps" ||
+    cat === "glutes" ||
+    cat === "hamstrings" ||
+    cat === "calves" ||
+    cat === "abductors" ||
+    cat === "adductors"
   ) return "Pernas";
-  if (cat === "core" || cat === "abdominais" || cat === "abs" || cat === "abdômen" || cat === "abdomen") return "Core";
+  if (
+    cat === "core" || 
+    cat === "abdominais" || 
+    cat === "abs" || 
+    cat === "abdômen" || 
+    cat === "abdomen" ||
+    cat === "obliques"
+  ) return "Core";
   if (cat === "cardio" || cat === "aeróbico") return "Cardio";
   if (cat === "mobilidade" || cat === "flexibilidade") return "Mobilidade";
   if (cat === "alongamento" || cat === "stretching") return "Alongamento";
@@ -144,8 +176,17 @@ export default function BibliotecaPage() {
             placeholder="Buscar exercício..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#0A0A0B] border border-[#222228] rounded-xl pl-10 pr-4 py-2 text-sm text-[#F5F5F0] focus:border-[#FF5C00] outline-none transition-all"
+            className="w-full bg-[#0A0A0B] border border-[#222228] rounded-xl pl-10 pr-10 py-2 text-sm text-[#F5F5F0] focus:border-[#FF5C00] outline-none transition-all"
           />
+          {searchTerm && (
+            <button
+              onClick={() => setSearchTerm("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A7A85] hover:text-[#F5F5F0] transition-colors cursor-pointer"
+              title="Limpar busca"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto">
           <button

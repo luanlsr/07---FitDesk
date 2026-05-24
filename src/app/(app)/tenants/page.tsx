@@ -10,7 +10,8 @@ import {
   Mail,
   Users,
   Calendar,
-  ShieldCheck
+  ShieldCheck,
+  X
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { getTenants, createTenant } from "@/app/actions/tenants";
@@ -80,8 +81,17 @@ export default function TenantsPage() {
             placeholder="Buscar por nome ou e-mail..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#111114] border border-[#222228] rounded-xl pl-12 pr-4 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] transition-colors outline-none"
+            className="w-full bg-[#111114] border border-[#222228] rounded-xl pl-12 pr-12 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] transition-colors outline-none"
           />
+          {searchTerm && (
+            <button
+              onClick={() => setSearchTerm("")}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A7A85] hover:text-[#F5F5F0] transition-colors cursor-pointer"
+              title="Limpar busca"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
         <button className="bg-[#111114] border border-[#222228] text-sm text-[#7A7A85] px-4 py-3 rounded-xl hover:text-[#F5F5F0] transition-all flex items-center gap-2 cursor-pointer">
           <Filter className="w-4 h-4" /> Filtros

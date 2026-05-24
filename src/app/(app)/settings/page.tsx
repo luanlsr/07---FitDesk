@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  User, 
-  Lock, 
-  Bell, 
-  CreditCard, 
-  Shield, 
+import {
+  User,
+  Lock,
+  Bell,
+  CreditCard,
+  Shield,
   Smartphone,
   Save,
   ChevronRight,
@@ -15,12 +15,14 @@ import {
   Camera
 } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { exportUserData, deleteUserAccount } from "@/app/actions/privacy";
 import { maskPhone } from "@/lib/utils";
 
 export default function SettingsPage() {
   const { data: session } = useSession();
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("perfil");
 
   const tabs = [
@@ -30,6 +32,13 @@ export default function SettingsPage() {
     { id: "plano", label: "Plano & Faturamento", icon: <CreditCard className="w-4 h-4" /> },
     { id: "privacidade", label: "Privacidade", icon: <Shield className="w-4 h-4" /> },
   ];
+
+  useEffect(() => {
+    const tab = searchParams?.get("tab");
+    if (tab && ["perfil", "seguranca", "notificacoes", "plano", "privacidade"].includes(tab)) {
+      setActiveTab(tab);
+    }
+  }, [searchParams]);
 
   return (
     <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-8 animate-fade-up">
@@ -45,11 +54,10 @@ export default function SettingsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                activeTab === tab.id
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${activeTab === tab.id
                   ? "bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20"
                   : "text-[#7A7A85] hover:text-[#F5F5F0] hover:bg-[#16161A]"
-              }`}
+                }`}
             >
               {tab.icon}
               {tab.label}
@@ -69,7 +77,7 @@ export default function SettingsPage() {
         {/* Content Area */}
         <main className="bg-[#16161A] border border-[#222228] rounded-2xl overflow-hidden">
           {activeTab === "perfil" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               className="p-6 md:p-8 space-y-8"
@@ -98,16 +106,16 @@ export default function SettingsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#222228]">
                 <div className="space-y-2">
                   <label className="text-[0.7rem] uppercase tracking-wider text-[#7A7A85] font-bold ml-1">Nome Completo</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     defaultValue={session?.user?.name || ""}
                     className="w-full bg-[#0A0A0B] border border-[#222228] rounded-xl px-4 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] outline-none transition-all"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[0.7rem] uppercase tracking-wider text-[#7A7A85] font-bold ml-1">E-mail Profissional</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     defaultValue={session?.user?.email || ""}
                     disabled
                     className="w-full bg-[#0A0A0B]/50 border border-[#222228] rounded-xl px-4 py-3 text-sm text-[#7A7A85] cursor-not-allowed outline-none"
@@ -115,8 +123,8 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-[0.7rem] uppercase tracking-wider text-[#7A7A85] font-bold ml-1">Telefone / WhatsApp</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="(00) 00000-0000"
                     onChange={(e) => e.target.value = maskPhone(e.target.value)}
                     className="w-full bg-[#0A0A0B] border border-[#222228] rounded-xl px-4 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] outline-none transition-all"
@@ -124,8 +132,8 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-[0.7rem] uppercase tracking-wider text-[#7A7A85] font-bold ml-1">CREF (Opcional)</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="000000-G/UF"
                     className="w-full bg-[#0A0A0B] border border-[#222228] rounded-xl px-4 py-3 text-sm text-[#F5F5F0] focus:border-[#FF5C00] outline-none transition-all"
                   />
@@ -141,7 +149,7 @@ export default function SettingsPage() {
           )}
 
           {activeTab === "seguranca" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               className="p-6 md:p-8 space-y-8"
@@ -149,7 +157,7 @@ export default function SettingsPage() {
               <div>
                 <h3 className="text-[#F5F5F0] font-semibold mb-2">Alterar Senha</h3>
                 <p className="text-[#7A7A85] text-sm mb-6">Mantenha sua conta segura com uma senha forte.</p>
-                
+
                 <div className="space-y-4 max-w-md">
                   <div className="space-y-2">
                     <label className="text-[0.7rem] uppercase tracking-wider text-[#7A7A85] font-bold ml-1">Senha Atual</label>
@@ -183,7 +191,7 @@ export default function SettingsPage() {
           )}
 
           {activeTab === "plano" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               className="p-6 md:p-8 space-y-8"
@@ -238,7 +246,7 @@ export default function SettingsPage() {
           )}
 
           {activeTab === "privacidade" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               className="p-6 md:p-8 space-y-8"
@@ -248,7 +256,7 @@ export default function SettingsPage() {
                 <p className="text-[#7A7A85] text-sm mb-4">
                   Baixe um arquivo JSON contendo todas as suas informações pessoais, alunos e dados financeiros em conformidade com o Art. 18 da LGPD.
                 </p>
-                <button 
+                <button
                   onClick={async () => {
                     const res = await exportUserData();
                     if (res.success && res.data) {
@@ -274,7 +282,7 @@ export default function SettingsPage() {
                 <p className="text-[#7A7A85] text-sm mb-4">
                   Esta ação é irreversível. Seu perfil será anonimizado e você perderá acesso ao painel imediatamente. Registros financeiros poderão ser mantidos anonimizados por 5 anos para fins fiscais.
                 </p>
-                <button 
+                <button
                   onClick={async () => {
                     if (confirm("Tem certeza absoluta? Esta ação não pode ser desfeita.")) {
                       const res = await deleteUserAccount();
